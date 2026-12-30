@@ -222,9 +222,6 @@
       width: auto;
       filter: drop-shadow(0 12px 20px rgba(70, 55, 40, 0.20));
       animation: float 5.5s ease-in-out infinite;
-      /* backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: translateZ(0); */
     }
 
     @keyframes float {
@@ -334,7 +331,6 @@
       display: grid;
       place-items: center;
       background: radial-gradient(circle at 34% 30%, #c28a79, #9d6052);
-      /* background: radial-gradient(circle at 34% 30%, rgba(194, 138, 121, 0.94), rgba(157, 96, 82, 0.94)); */
       color: #fff6ef;
       font-family: "Marck Script", "Caveat", cursive;
       font-size: 1.5rem;
@@ -565,6 +561,50 @@
       display: none !important;
     }
 
+    /* Гирлянды по краям экрана */
+    .garland {
+      position: fixed;
+      top: 0;
+      z-index: 2;
+      pointer-events: none;
+      width: clamp(90px, 16vw, 150px);
+      height: auto;
+    }
+
+    .garland-left {
+      left: 0;
+    }
+
+    .garland-right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .bulb {
+      filter: drop-shadow(0 0 4px currentColor);
+      animation: bulbGlow 2s ease-in-out infinite;
+    }
+
+    .bulb-1 { animation-delay: 0s; }
+    .bulb-2 { animation-delay: 0.5s; }
+    .bulb-3 { animation-delay: 1s; }
+    .bulb-4 { animation-delay: 1.5s; }
+    .bulb-5 { animation-delay: 0.25s; }
+    .bulb-6 { animation-delay: 0.75s; }
+    .bulb-7 { animation-delay: 1.25s; }
+    .bulb-8 { animation-delay: 1.75s; }
+
+    @keyframes bulbGlow {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 3px currentColor);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 9px currentColor);
+      }
+    }
+
     @media (max-width: 640px) {
       .panel {
         padding: 26px 18px;
@@ -584,6 +624,10 @@
         width: 92px;
         height: 68px;
       }
+
+      .garland {
+        width: 70px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -595,6 +639,10 @@
       #snow {
         display: none;
       }
+
+      .garland {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -604,6 +652,35 @@
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
+
+  <!-- Гирлянды по краям экрана -->
+  <div class="garland garland-left" aria-hidden="true">
+    <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- провод -->
+      <path d="M10 10 Q80 35 150 10" stroke="#6b7a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- лампочки -->
+      <circle class="bulb bulb-1" cx="22" cy="22" r="9" fill="#c47a6a"/>
+      <circle class="bulb bulb-2" cx="48" cy="30" r="9" fill="#8a9a7a"/>
+      <circle class="bulb bulb-3" cx="74" cy="34" r="9" fill="#d4b87a"/>
+      <circle class="bulb bulb-4" cx="100" cy="30" r="9" fill="#7a8a9a"/>
+      <circle class="bulb bulb-5" cx="126" cy="26" r="9" fill="#c49a7a"/>
+      <circle class="bulb bulb-6" cx="142" cy="20" r="9" fill="#a88a7a"/>
+    </svg>
+  </div>
+
+  <div class="garland garland-right" aria-hidden="true">
+    <svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- провод -->
+      <path d="M10 10 Q80 35 150 10" stroke="#6b7a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <!-- лампочки -->
+      <circle class="bulb bulb-3" cx="22" cy="22" r="9" fill="#d4b87a"/>
+      <circle class="bulb bulb-4" cx="48" cy="30" r="9" fill="#7a8a9a"/>
+      <circle class="bulb bulb-1" cx="74" cy="34" r="9" fill="#c47a6a"/>
+      <circle class="bulb bulb-2" cx="100" cy="30" r="9" fill="#8a9a7a"/>
+      <circle class="bulb bulb-6" cx="126" cy="26" r="9" fill="#a88a7a"/>
+      <circle class="bulb bulb-5" cx="142" cy="20" r="9" fill="#c49a7a"/>
+    </svg>
+  </div>
 
   <main class="page">
     <section id="chooser" class="panel" hidden>
@@ -753,7 +830,7 @@
 Реализации всех планов и задумок, вдохновения и покорения новых вершин!
 Спасибо, что была рядом в 2026 году :)`,
         fortunes: [
-          "В 2027 году твои рисунки найдут своего зрителя и подарят тебе вдохновение на сотни новых работ.",
+          "В 2027 году твои рисунки найдут своего зрителя и подарят тебе вдохновение на сотни новых работ.",
           "Одна идея, которую ты сейчас записала на полях, к осени станет чем-то настоящим.",
           "В 2027-м все твои «а что если...» станут «а вот так и вышло»."
         ]
@@ -800,73 +877,10 @@
 
     const cookieButtons = Array.from(document.querySelectorAll(".cookie"));
 
-    // Печенька с предсказанием: сложенное тесто крылышками,
-    // бороздки, блики и бумажка, торчащая из складки.
-    // У каждой печеньки свой лёгкий наклон, чтобы не было симметрии.
+    // Печенька с предсказанием: эмодзи 🥠
     function cookieSVG(i) {
       return `<span style="font-size:64px;line-height:1;display:block">🥠</span>`;
     }
-    
-    // function cookieSVG(i) {
-    //   const tilt = [-6, 4, -3][i % 3];
-
-    //   return `
-    //   <svg viewBox="0 0 140 104" aria-hidden="true" focusable="false">
-    //     <defs>
-    //       <linearGradient id="cg${i}" x1="0" y1="0" x2="0" y2="1">
-    //         <stop offset="0" stop-color="#f8dfae"/>
-    //         <stop offset="0.55" stop-color="#e5b271"/>
-    //         <stop offset="1" stop-color="#c68c48"/>
-    //       </linearGradient>
-    //       <linearGradient id="cs${i}" x1="0" y1="0" x2="0" y2="1">
-    //         <stop offset="0" stop-color="#fffdf6"/>
-    //         <stop offset="1" stop-color="#ece2cc"/>
-    //       </linearGradient>
-    //     </defs>
-
-    //     <ellipse cx="70" cy="95" rx="34" ry="5" fill="rgba(96,62,30,0.14)"/>
-
-    //     <g transform="rotate(${tilt} 70 56)">
-    //       <!-- бумажка с предсказанием торчит из складки -->
-    //       <path d="M62 52 L63 16 Q70 11 77 16 L78 52 Z"
-    //             fill="url(#cs${i})" stroke="rgba(122,90,50,0.35)" stroke-width="1"/>
-    //       <path d="M66 24 H74 M66 30 H74"
-    //             stroke="rgba(122,90,50,0.45)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-
-    //       <!-- тело печеньки: одна непрерывная форма -->
-    //       <path d="M20 62
-    //                C22 40 34 28 48 30
-    //                C58 32 66 40 70 48
-    //                C74 40 82 32 92 30
-    //                C106 28 118 40 120 62
-    //                C122 76 98 86 70 86
-    //                C42 86 18 76 20 62 Z"
-    //             fill="url(#cg${i})"/>
-
-    //       <!-- складка и тень под ней -->
-    //       <path d="M70 50 C68 60 68 72 70 82"
-    //             stroke="#b57e3e" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
-    //       <path d="M62 50 C66 56 74 56 78 50"
-    //             stroke="rgba(146,94,44,0.35)" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-    //       <!-- бороздки теста -->
-    //       <path d="M40 36 C32 46 30 60 34 72"
-    //             stroke="#c99552" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
-    //       <path d="M100 36 C108 46 110 60 106 72"
-    //             stroke="#c99552" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
-    //       <path d="M52 34 C48 44 47 56 50 66"
-    //             stroke="#d8a763" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
-    //       <path d="M88 34 C92 44 93 56 90 66"
-    //             stroke="#d8a763" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
-
-    //       <!-- блики сверху -->
-    //       <path d="M34 34 C40 28 48 28 54 33"
-    //             stroke="rgba(255,246,224,0.9)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    //       <path d="M86 33 C92 28 100 28 106 34"
-    //             stroke="rgba(255,246,224,0.9)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    //     </g>
-    //   </svg>`;
-    // }
 
     cookieButtons.forEach((btn, i) => {
       btn.innerHTML = cookieSVG(i);
@@ -966,7 +980,6 @@
       els.slip.hidden = true;
 
       for (const btn of cookieButtons) {
-        // btn.classList.remove("cracked", "dim");
         btn.classList.remove("cracked", "dim", "active");
       }
     }
@@ -1034,8 +1047,8 @@
       }, 260);
     });
 
-    // Печеньки: нажал одну — треснула и показала предсказание.
-    // Нажал другую — трескается она, предсказание меняется.
+    // Печеньки: нажал одну — засветилась и показала предсказание.
+    // Нажал другую — предыдущая гаснет, новая светится.
     for (const btn of cookieButtons) {
       btn.addEventListener("click", () => {
         const index = Number(btn.dataset.i);
@@ -1044,7 +1057,6 @@
           other.classList.remove("cracked", "dim", "active");
         }
 
-        // btn.classList.add("cracked");
         btn.classList.add("active");
 
         for (const other of cookieButtons) {
@@ -1068,11 +1080,6 @@
 
       for (const img of document.querySelectorAll("[data-avatar]")) {
         img.src = AVATAR_FILE;
-        // const heroImg = document.querySelector(".hero-avatar");
-        // const signImg = document.querySelector(".sign img");
-
-        // if (heroImg) heroImg.src = HERO_FILE;
-        // if (signImg) signImg.src = SIGN_FILE;
       }
 
       const params = new URLSearchParams(location.search);
