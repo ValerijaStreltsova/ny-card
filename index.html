@@ -201,13 +201,44 @@
       padding: 18px 0 8px;
     }
 
+    .gift-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 4vw, 44px);
+      max-width: 620px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+
+    .gift-head-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .gift-head-text .subtitle {
+      margin: 12px 0 0;
+    }
+
     .hero-avatar {
-      display: block;
-      margin: 0 auto 4px;
-      height: clamp(130px, 24vw, 190px);
+      flex: 0 0 auto;
+      height: clamp(150px, 26vw, 210px);
       width: auto;
       filter: drop-shadow(0 12px 20px rgba(70, 55, 40, 0.20));
       animation: float 5.5s ease-in-out infinite;
+    }
+
+    @media (max-width: 560px) {
+      .gift-head {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .gift-head-text .subtitle {
+        margin-top: 6px;
+      }
     }
 
     @keyframes float {
@@ -566,9 +597,14 @@
     </section>
 
     <section id="gift" hidden>
-      <img class="hero-avatar" data-avatar alt="" onerror="this.style.display='none'">
-      <p class="eyebrow">Для вас письмо</p>
-      <h2 class="subtitle">Нажмите на конверт</h2>
+      <div class="gift-head">
+        <div class="gift-head-text">
+          <p class="eyebrow">Для вас письмо</p>
+          <h2 class="subtitle">Нажмите на конверт</h2>
+        </div>
+
+        <img class="hero-avatar" data-avatar alt="" onerror="this.style.display='none'">
+      </div>
 
       <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
         <div class="env-body"></div>
