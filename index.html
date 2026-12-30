@@ -191,6 +191,7 @@
 
     .chip:focus-visible,
     .btn:focus-visible,
+    .cookie:focus-visible,
     .envelope:focus-visible {
       outline: 3px solid rgba(114, 134, 146, 0.5);
       outline-offset: 3px;
@@ -434,42 +435,40 @@
 
     .cookies {
       display: flex;
-      gap: 24px;
+      gap: 26px;
       justify-content: center;
       align-items: flex-end;
     }
 
     .cookie {
-      width: 86px;
-      height: 82px;
+      width: 104px;
+      height: 84px;
       border: none;
       padding: 0;
+      background: none;
       cursor: pointer;
-      border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
-      background:
-        radial-gradient(circle at 32% 30%, #7a4a26 0 7%, transparent 8%),
-        radial-gradient(circle at 62% 22%, #6d4020 0 6%, transparent 7%),
-        radial-gradient(circle at 74% 52%, #7a4a26 0 7%, transparent 8%),
-        radial-gradient(circle at 44% 58%, #6d4020 0 6%, transparent 7%),
-        radial-gradient(circle at 24% 66%, #7a4a26 0 5%, transparent 6%),
-        radial-gradient(circle at 56% 80%, #6d4020 0 5%, transparent 6%),
-        radial-gradient(circle at 38% 32%, #f2d3a0, #e0b179 55%, #c98f52 82%, #b87f45);
-      box-shadow:
-        inset 0 -8px 14px rgba(122, 74, 38, 0.28),
-        inset 0 6px 10px rgba(255, 240, 214, 0.55),
-        0 12px 20px rgba(96, 62, 30, 0.18);
       transition: transform 0.2s ease, opacity 0.35s ease, filter 0.35s ease;
     }
 
+    .cookie svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .cookie:hover {
-      transform: translateY(-4px) rotate(-2deg);
+      transform: translateY(-5px) rotate(-2deg);
     }
 
     .cookie.dim {
-      opacity: 0.35;
-      filter: grayscale(0.4);
-      transform: scale(0.94);
-      pointer-events: none;
+      opacity: 0.4;
+      filter: grayscale(0.35) saturate(0.85);
+      transform: scale(0.92);
+    }
+
+    .cookie.dim:hover {
+      opacity: 0.75;
+      transform: scale(0.96) translateY(-3px);
     }
 
     .cookie.cracked {
@@ -485,7 +484,7 @@
     }
 
     .slip {
-      margin: 24px auto 0;
+      margin: 26px auto 0;
       max-width: 430px;
       padding: 18px 22px;
       background: #fffdf6;
@@ -507,12 +506,6 @@
     @keyframes unfold {
       from { transform: scaleY(0); opacity: 0; }
       to { transform: scaleY(1); opacity: 1; }
-    }
-
-    .fortune-actions {
-      margin-top: 18px;
-      display: flex;
-      justify-content: center;
     }
 
     .actions {
@@ -560,6 +553,15 @@
         margin-left: 0;
         margin-right: 0;
       }
+
+      .cookies {
+        gap: 14px;
+      }
+
+      .cookie {
+        width: 88px;
+        height: 72px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -587,7 +589,7 @@
       <h1>Новогодняя открытка</h1>
       <p id="chooserText">Выберите, кому отправить поздравление.</p>
       <div id="list" class="buttons"></div>
-      <p class="hint">
+      <p class="hint" id="chooserHint">
         Ссылку для конкретного человека можно сделать так:
         <code>ваш-адрес/?to=ключ</code>
       </p>
@@ -595,11 +597,11 @@
 
     <section id="gift" hidden>
       <div class="gift-head">
-        <p class="eyebrow">Для вас письмо</p>
+        <p class="eyebrow">Для тебя письмо :)</p>
         <img class="hero-avatar" data-avatar alt="" onerror="this.style.display='none'">
       </div>
 
-      <h2 class="subtitle gift-cta">Нажмите на конверт</h2>
+      <h2 class="subtitle gift-cta">Нажми на конверт 👇🏻</h2>
 
       <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
         <div class="env-body"></div>
@@ -627,10 +629,6 @@
         <div id="slip" class="slip" hidden>
           <p id="slipText"></p>
         </div>
-
-        <div class="fortune-actions">
-          <button id="fortuneReset" class="btn ghost" type="button" hidden>Выбрать другую печеньку</button>
-        </div>
       </div>
 
       <div class="sign">
@@ -654,11 +652,18 @@
     const AVATAR_FILE = "me.png";
 
     // Подпись под открыткой
-    const SENDER_SIGN = "Обнимаю, ваша Люба ♥";
+    const SENDER_SIGN = "Обнимаю, Лера ♥";
+
+    // Секретный ключ админ-режима (список всех получателей).
+    // Откройте: ваш-адрес/?master=snow2027
+    // Поменяйте на своё слово и не присылайте эту ссылку получателям.
+    const MASTER_KEY = "snow2027";
 
     // ============================================================
     // ПОЛУЧАТЕЛИ
     // Ключ слева используется в ссылке: ?to=anna
+    // fortunes — три предсказания для печенек (слева направо).
+    // Если fortunes нет — берутся общие из DEFAULT_FORTUNES.
     // ============================================================
     const FRIENDS = {
       demo: {
@@ -674,14 +679,49 @@
         ]
       },
 
-      anna: {
-        name: "Анна",
-        text: `Дорогая Анна!
-Пусть 2027 год будет мягким и счастливым.
+      alex: {
+        name: "Любимый босс!",
+        text: `Пусть 2027 год будет мягким и счастливым.
 Пусть хватает сил на мечты, а рядом будут те, кто дорог.
 С любовью и благодарностью за этот год.`,
         fortunes: [
-          "Анна, в 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
+          "В 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
+          "В новом году твой кот наконец оценит твою любовь. Ну, чуть-чуть.",
+          "Год принесёт тебе дело, от которого будут гореть глаза."
+        ]
+      },
+
+      ilya: {
+        name: "Илья!",
+        text: `Пусть 2027 год будет мягким и счастливым.
+Пусть хватает сил на мечты, а рядом будут те, кто дорог.
+С любовью и благодарностью за этот год.`,
+        fortunes: [
+          "Илья, в 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
+          "В новом году твой кот наконец оценит твою любовь. Ну, чуть-чуть.",
+          "Год принесёт тебе дело, от которого будут гореть глаза."
+        ]
+      },
+
+      adel: {
+        name: "Дорогая Адель!",
+        text: `Пусть 2027 год будет мягким и счастливым.
+Пусть хватает сил на мечты, а рядом будут те, кто дорог.
+С любовью и благодарностью за этот год.`,
+        fortunes: [
+          "Адель, в 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
+          "В новом году твой кот наконец оценит твою любовь. Ну, чуть-чуть.",
+          "Год принесёт тебе дело, от которого будут гореть глаза."
+        ]
+      },
+
+      julia: {
+        name: "Юльчик-зайчик!",
+        text: `Пусть 2027 год будет мягким и счастливым.
+Пусть хватает сил на мечты, а рядом будут те, кто дорог.
+С любовью и благодарностью за этот год.`,
+        fortunes: [
+          "Юльчик, в 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
           "В новом году твой кот наконец оценит твою любовь. Ну, чуть-чуть.",
           "Год принесёт тебе дело, от которого будут гореть глаза."
         ]
@@ -711,6 +751,7 @@
     const els = {
       chooser: document.getElementById("chooser"),
       chooserText: document.getElementById("chooserText"),
+      chooserHint: document.getElementById("chooserHint"),
       list: document.getElementById("list"),
       gift: document.getElementById("gift"),
       envelope: document.getElementById("envelope"),
@@ -722,11 +763,35 @@
       chooseBtn: document.getElementById("chooseBtn"),
       slip: document.getElementById("slip"),
       slipText: document.getElementById("slipText"),
-      fortuneReset: document.getElementById("fortuneReset"),
       signName: document.getElementById("signName")
     };
 
     const cookieButtons = Array.from(document.querySelectorAll(".cookie"));
+
+    // Печенька с предсказанием: два лепестка, складка, блики, тень
+    function cookieSVG(i) {
+      return `
+      <svg viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cg${i}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7dcab"/>
+            <stop offset="0.55" stop-color="#e3b273"/>
+            <stop offset="1" stop-color="#c08a4a"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="85" rx="32" ry="5.5" fill="rgba(96,62,30,0.16)"/>
+        <path d="M60 26 C50 8 20 6 12 26 C4 46 22 68 44 66 C52 65 56 62 60 57 C64 62 68 65 76 66 C98 68 116 46 108 26 C100 6 70 8 60 26 Z" fill="url(#cg${i})"/>
+        <path d="M60 27 C58 37 58 47 60 56" stroke="#a9763a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <path d="M31 20 C25 32 25 46 31 57" stroke="#b9834a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+        <path d="M89 20 C95 32 95 46 89 57" stroke="#b9834a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+        <path d="M27 17 C38 10 49 13 56 22" stroke="rgba(255,246,224,0.85)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M93 17 C82 10 71 13 64 22" stroke="rgba(255,246,224,0.85)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    cookieButtons.forEach((btn, i) => {
+      btn.innerHTML = cookieSVG(i);
+    });
 
     let currentKey = "";
     let currentFriend = null;
@@ -813,15 +878,16 @@
     }
 
     function resetFortunes() {
-      const own = currentFriend && Array.isArray(currentFriend.fortunes) ? currentFriend.fortunes : [];
+      const own = currentFriend && Array.isArray(currentFriend.fortunes)
+        ? currentFriend.fortunes
+        : [];
+
       fortunes = [0, 1, 2].map((i) => own[i] || DEFAULT_FORTUNES[i]);
 
       els.slip.hidden = true;
-      els.fortuneReset.hidden = true;
 
       for (const btn of cookieButtons) {
         btn.classList.remove("cracked", "dim");
-        btn.disabled = false;
       }
     }
 
@@ -888,13 +954,22 @@
       }, 260);
     });
 
+    // Печеньки: нажал одну — треснула и показала предсказание.
+    // Нажал другую — трескается она, предсказание меняется.
     for (const btn of cookieButtons) {
       btn.addEventListener("click", () => {
         const index = Number(btn.dataset.i);
 
         for (const other of cookieButtons) {
-          other.disabled = true;
-          other.classList.add(other === btn ? "cracked" : "dim");
+          other.classList.remove("cracked", "dim");
+        }
+
+        btn.classList.add("cracked");
+
+        for (const other of cookieButtons) {
+          if (other !== btn) {
+            other.classList.add("dim");
+          }
         }
 
         els.slipText.textContent = fortunes[index];
@@ -904,12 +979,8 @@
         els.slip.style.animation = "none";
         void els.slip.offsetWidth;
         els.slip.style.animation = "";
-
-        els.fortuneReset.hidden = false;
       });
     }
-
-    els.fortuneReset.addEventListener("click", resetFortunes);
 
     function init() {
       els.signName.textContent = SENDER_SIGN;
@@ -918,20 +989,37 @@
         img.src = AVATAR_FILE;
       }
 
-      buildChooser();
-
-      const raw = new URLSearchParams(location.search).get("to");
+      const params = new URLSearchParams(location.search);
+      const raw = params.get("to");
       const friend = findFriend(raw);
 
+      // Личная ссылка: сразу конверт, без списка
       if (friend) {
         startEnvelope(getKeyForFriend(friend) || raw.trim(), friend, true);
-      } else {
-        els.chooser.hidden = false;
-
-        if (raw) {
-          els.chooserText.textContent = `Адресат «${raw}» не найден. Выберите получателя из списка.`;
-        }
+        return;
       }
+
+      els.chooser.hidden = false;
+
+      // Ссылка с неизвестным получателем
+      if (raw) {
+        els.chooserText.textContent = "Хм, такого адресата не нашлось. Загляните по личной ссылке из открытки.";
+        els.list.hidden = true;
+        els.chooserHint.hidden = true;
+        return;
+      }
+
+      // Админ-режим для вас: список всех получателей
+      if (params.get("master") === MASTER_KEY) {
+        els.chooserText.textContent = "Служебный режим: выберите получателя, чтобы посмотреть открытку.";
+        buildChooser();
+        return;
+      }
+
+      // Обычный посетитель без личной ссылки: имён не показываем
+      els.chooserText.textContent = "Эта открытка личная. Она приходит по персональной ссылке от отправителя. ❤";
+      els.list.hidden = true;
+      els.chooserHint.hidden = true;
     }
 
     init();
