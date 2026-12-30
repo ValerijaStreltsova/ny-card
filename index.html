@@ -222,6 +222,7 @@
       width: auto;
       filter: drop-shadow(0 12px 20px rgba(70, 55, 40, 0.20));
       animation: float 5.5s ease-in-out infinite;
+      animation: none;
     }
 
     @keyframes float {
@@ -667,7 +668,9 @@
     // ============================================================
 
     // Файл картинки лежит рядом с index.html
-    const AVATAR_FILE = "me.png";
+    // const AVATAR_FILE = "me.png";
+    const HERO_FILE = "me.gif";   // шапка над конвертом
+    const SIGN_FILE = "me.png";   // подпись внизу открытки
 
     // Подпись под открыткой
     const SENDER_SIGN = "Обнимаю, Лера 💕";
@@ -1057,7 +1060,12 @@
       els.signName.textContent = SENDER_SIGN;
 
       for (const img of document.querySelectorAll("[data-avatar]")) {
-        img.src = AVATAR_FILE;
+        // img.src = AVATAR_FILE;
+        const heroImg = document.querySelector(".hero-avatar");
+        const signImg = document.querySelector(".sign img");
+
+        if (heroImg) heroImg.src = HERO_FILE;
+        if (signImg) signImg.src = SIGN_FILE;
       }
 
       const params = new URLSearchParams(location.search);
