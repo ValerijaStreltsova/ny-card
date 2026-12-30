@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <script>
+    document.documentElement.classList.add('fonts-loading');
+  </script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>С Новым 2027 годом!</title>
@@ -12,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Marck+Script&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Marck+Script&family=Nunito:wght@400;600;700&display=optional" rel="stylesheet">
 
   <style>
     :root {
@@ -97,6 +101,16 @@
       z-index: 1;
       width: min(780px, 100%);
       margin: auto;
+      animation: pageIn 0.35s ease;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .fonts-loading .page {
+      visibility: hidden;
     }
 
     .panel {
@@ -185,6 +199,20 @@
     #gift {
       text-align: center;
       padding: 18px 0 8px;
+    }
+
+    .hero-avatar {
+      display: block;
+      margin: 0 auto 4px;
+      height: clamp(130px, 24vw, 190px);
+      width: auto;
+      filter: drop-shadow(0 12px 20px rgba(70, 55, 40, 0.20));
+      animation: float 5.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(-2deg) translateY(-8px); }
     }
 
     .envelope {
@@ -330,6 +358,135 @@
       color: #4e4437;
     }
 
+    .sign {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .sign img {
+      height: 96px;
+      width: auto;
+      transform: rotate(-3deg);
+      filter: drop-shadow(0 8px 14px rgba(70, 55, 40, 0.22));
+    }
+
+    .sign span {
+      font-family: "Marck Script", "Caveat", cursive;
+      font-size: 1.55rem;
+      color: var(--muted);
+    }
+
+    /* Если картинка на белом фоне и выглядит как белый квадрат,
+       раскомментируйте этот блок — получится аккуратное «фото»: */
+    /*
+    [data-avatar] {
+      background: #fff;
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 14px 26px rgba(70, 55, 40, 0.16);
+    }
+    */
+
+    .fortune {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .fortune-title {
+      margin: 0 0 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .cookies {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .cookie {
+      width: 86px;
+      height: 82px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+      background:
+        radial-gradient(circle at 32% 30%, #7a4a26 0 7%, transparent 8%),
+        radial-gradient(circle at 62% 22%, #6d4020 0 6%, transparent 7%),
+        radial-gradient(circle at 74% 52%, #7a4a26 0 7%, transparent 8%),
+        radial-gradient(circle at 44% 58%, #6d4020 0 6%, transparent 7%),
+        radial-gradient(circle at 24% 66%, #7a4a26 0 5%, transparent 6%),
+        radial-gradient(circle at 56% 80%, #6d4020 0 5%, transparent 6%),
+        radial-gradient(circle at 38% 32%, #f2d3a0, #e0b179 55%, #c98f52 82%, #b87f45);
+      box-shadow:
+        inset 0 -8px 14px rgba(122, 74, 38, 0.28),
+        inset 0 6px 10px rgba(255, 240, 214, 0.55),
+        0 12px 20px rgba(96, 62, 30, 0.18);
+      transition: transform 0.2s ease, opacity 0.35s ease, filter 0.35s ease;
+    }
+
+    .cookie:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+
+    .cookie.dim {
+      opacity: 0.35;
+      filter: grayscale(0.4);
+      transform: scale(0.94);
+      pointer-events: none;
+    }
+
+    .cookie.cracked {
+      pointer-events: none;
+      animation: crack 0.55s ease forwards;
+    }
+
+    @keyframes crack {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.14) rotate(6deg); }
+      60% { transform: scale(1.05) rotate(-5deg); }
+      100% { transform: scale(0) rotate(20deg); opacity: 0; }
+    }
+
+    .slip {
+      margin: 24px auto 0;
+      max-width: 430px;
+      padding: 18px 22px;
+      background: #fffdf6;
+      border: 1px dashed rgba(122, 90, 50, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 14px 26px rgba(96, 70, 40, 0.12);
+      transform-origin: top center;
+      animation: unfold 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1);
+    }
+
+    .slip p {
+      margin: 0;
+      font-family: "Caveat", "Marck Script", cursive;
+      font-size: 1.6rem;
+      line-height: 1.3;
+      color: #6b4a26;
+    }
+
+    @keyframes unfold {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    .fortune-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
     .actions {
       margin-top: 30px;
       display: flex;
@@ -409,6 +566,7 @@
     </section>
 
     <section id="gift" hidden>
+      <img class="hero-avatar" data-avatar alt="" onerror="this.style.display='none'">
       <p class="eyebrow">Для вас письмо</p>
       <h2 class="subtitle">Нажмите на конверт</h2>
 
@@ -426,6 +584,29 @@
       <h1 id="toName"></h1>
       <p id="messageText" class="message-text"></p>
 
+      <div class="fortune">
+        <p class="fortune-title">🥠 Выбери печеньку — внутри предсказание на 2027 год</p>
+
+        <div class="cookies">
+          <button class="cookie" type="button" data-i="0" aria-label="Первая печенька"></button>
+          <button class="cookie" type="button" data-i="1" aria-label="Вторая печенька"></button>
+          <button class="cookie" type="button" data-i="2" aria-label="Третья печенька"></button>
+        </div>
+
+        <div id="slip" class="slip" hidden>
+          <p id="slipText"></p>
+        </div>
+
+        <div class="fortune-actions">
+          <button id="fortuneReset" class="btn ghost" type="button" hidden>Выбрать другую печеньку</button>
+        </div>
+      </div>
+
+      <div class="sign">
+        <img data-avatar alt="" onerror="this.style.display='none'">
+        <span id="signName">Обнимаю ♥</span>
+      </div>
+
       <div class="actions">
         <button id="againBtn" class="btn" type="button">Открыть ещё раз</button>
         <button id="chooseBtn" class="btn ghost" type="button">Выбрать другого</button>
@@ -435,18 +616,31 @@
 
   <script>
     // ============================================================
-    // ЗДЕСЬ НАСТРАИВАЕМ ПОЛУЧАТЕЛЕЙ
+    // НАСТРОЙКИ
+    // ============================================================
+
+    // Файл картинки лежит рядом с index.html
+    const AVATAR_FILE = "me.png";
+
+    // Подпись под открыткой
+    const SENDER_SIGN = "Обнимаю, ваша Люба ♥";
+
+    // ============================================================
+    // ПОЛУЧАТЕЛИ
     // Ключ слева используется в ссылке: ?to=anna
-    // Лучше использовать латиницу без пробелов.
     // ============================================================
     const FRIENDS = {
-      // Этот блок можно удалить или оставить для проверки.
       demo: {
         name: "Дорогой друг",
         text: `С Новым 2027 годом!
 Это пример открытки.
 Замените тексты в объекте FRIENDS на свои поздравления.
-Пусть год будет тёплым, спокойным и добрым.`
+Пусть год будет тёплым, спокойным и добрым.`,
+        fortunes: [
+          "В 2027 году случится день, который ты будешь вспоминать весь год как самый счастливый.",
+          "То, что ты давно откладываешь, вдруг получится легко и именно вовремя.",
+          "В новом году у тебя станет на одного близкого человека больше — и это взаимно."
+        ]
       },
 
       anna: {
@@ -454,7 +648,12 @@
         text: `Дорогая Анна!
 Пусть 2027 год будет мягким и счастливым.
 Пусть хватает сил на мечты, а рядом будут те, кто дорог.
-С любовью и благодарностью за этот год.`
+С любовью и благодарностью за этот год.`,
+        fortunes: [
+          "Анна, в 2027 году тебя ждёт поездка, о которой ты мечтала три года.",
+          "В новом году твой кот наконец оценит твою любовь. Ну, чуть-чуть.",
+          "Год принесёт тебе дело, от которого будут гореть глаза."
+        ]
       },
 
       team: {
@@ -462,9 +661,21 @@
         text: `Дорогие коллеги!
 Спасибо за поддержку, терпение и общие дела.
 Пусть 2027 год принесёт меньше авралов и больше поводов для радости.
-С Новым годом!`
+С Новым годом!`,
+        fortunes: [
+          "В новом году рабочий чат будет радовать чаще, чем раздражать.",
+          "Одна из ваших идей станет проектом, которым вы будете гордиться.",
+          "Командировка мечты уже почти в планах. Осталось только захотеть."
+        ]
       }
     };
+
+    // Общие предсказания, если у получателя не указаны свои
+    const DEFAULT_FORTUNES = [
+      "В 2027 году случится день, который ты будешь вспоминать весь год как самый счастливый.",
+      "То, что ты давно откладываешь, вдруг получится легко и именно вовремя.",
+      "В новом году у тебя станет на одного близкого человека больше — и это взаимно."
+    ];
 
     const els = {
       chooser: document.getElementById("chooser"),
@@ -477,12 +688,20 @@
       toName: document.getElementById("toName"),
       messageText: document.getElementById("messageText"),
       againBtn: document.getElementById("againBtn"),
-      chooseBtn: document.getElementById("chooseBtn")
+      chooseBtn: document.getElementById("chooseBtn"),
+      slip: document.getElementById("slip"),
+      slipText: document.getElementById("slipText"),
+      fortuneReset: document.getElementById("fortuneReset"),
+      signName: document.getElementById("signName")
     };
+
+    const cookieButtons = Array.from(document.querySelectorAll(".cookie"));
 
     let currentKey = "";
     let currentFriend = null;
     let isOpening = false;
+    let directMode = false;
+    let fortunes = DEFAULT_FORTUNES.slice();
 
     function normalize(value) {
       return (value || "").trim().toLowerCase();
@@ -500,8 +719,7 @@
 
         history.replaceState(null, "", url);
       } catch (error) {
-        // Для локального файла browser может запрещать некоторые действия.
-        // Это не критично.
+        // Для локального файла это не критично.
       }
     }
 
@@ -539,16 +757,17 @@
 
         button.addEventListener("click", () => {
           setUrl(key);
-          startEnvelope(key, friend);
+          startEnvelope(key, friend, false);
         });
 
         els.list.appendChild(button);
       }
     }
 
-    function startEnvelope(key, friend) {
+    function startEnvelope(key, friend, isDirect = false) {
       currentKey = key;
       currentFriend = friend;
+      directMode = isDirect;
       isOpening = false;
 
       els.chooser.hidden = true;
@@ -557,7 +776,22 @@
       els.gift.hidden = false;
       els.envelope.classList.remove("open");
 
+      els.chooseBtn.hidden = directMode;
+
       els.seal.textContent = (friend.name.trim()[0] || "✦").toUpperCase();
+    }
+
+    function resetFortunes() {
+      const own = currentFriend && Array.isArray(currentFriend.fortunes) ? currentFriend.fortunes : [];
+      fortunes = [0, 1, 2].map((i) => own[i] || DEFAULT_FORTUNES[i]);
+
+      els.slip.hidden = true;
+      els.fortuneReset.hidden = true;
+
+      for (const btn of cookieButtons) {
+        btn.classList.remove("cracked", "dim");
+        btn.disabled = false;
+      }
     }
 
     function showMessage() {
@@ -567,6 +801,10 @@
 
       els.gift.hidden = true;
       els.message.hidden = false;
+      els.chooseBtn.hidden = directMode;
+
+      resetFortunes();
+
       els.toName.textContent = currentFriend.name;
       els.messageText.textContent = currentFriend.text;
 
@@ -600,7 +838,7 @@
       els.message.classList.remove("show");
 
       window.setTimeout(() => {
-        startEnvelope(currentKey, currentFriend);
+        startEnvelope(currentKey, currentFriend, directMode);
       }, 260);
     });
 
@@ -619,14 +857,43 @@
       }, 260);
     });
 
+    for (const btn of cookieButtons) {
+      btn.addEventListener("click", () => {
+        const index = Number(btn.dataset.i);
+
+        for (const other of cookieButtons) {
+          other.disabled = true;
+          other.classList.add(other === btn ? "cracked" : "dim");
+        }
+
+        els.slipText.textContent = fortunes[index];
+        els.slip.hidden = false;
+
+        // перезапуск анимации разворачивания бумажки
+        els.slip.style.animation = "none";
+        void els.slip.offsetWidth;
+        els.slip.style.animation = "";
+
+        els.fortuneReset.hidden = false;
+      });
+    }
+
+    els.fortuneReset.addEventListener("click", resetFortunes);
+
     function init() {
+      els.signName.textContent = SENDER_SIGN;
+
+      for (const img of document.querySelectorAll("[data-avatar]")) {
+        img.src = AVATAR_FILE;
+      }
+
       buildChooser();
 
       const raw = new URLSearchParams(location.search).get("to");
       const friend = findFriend(raw);
 
       if (friend) {
-        startEnvelope(getKeyForFriend(friend) || raw.trim(), friend);
+        startEnvelope(getKeyForFriend(friend) || raw.trim(), friend, true);
       } else {
         els.chooser.hidden = false;
 
@@ -638,8 +905,45 @@
 
     init();
 
+    // Ждём шрифты перед показом страницы
+    (() => {
+      const root = document.documentElement;
+      let revealed = false;
+
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        root.classList.remove('fonts-loading');
+      }
+
+      const timer = setTimeout(reveal, 1300);
+
+      if (!('fonts' in document)) {
+        clearTimeout(timer);
+        reveal();
+        return;
+      }
+
+      const text = 'С Новым годом!ЁёАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя';
+
+      Promise.all([
+        document.fonts.load('600 3rem Caveat', text).catch(() => {}),
+        document.fonts.load('700 3rem Caveat', text).catch(() => {}),
+        document.fonts.load('400 3rem "Marck Script"', text).catch(() => {}),
+        document.fonts.load('400 1rem Nunito', text).catch(() => {}),
+        document.fonts.load('600 1rem Nunito', text).catch(() => {}),
+        document.fonts.load('700 1rem Nunito', text).catch(() => {})
+      ]).then(() => {
+        clearTimeout(timer);
+        reveal();
+      }).catch(() => {
+        clearTimeout(timer);
+        reveal();
+      });
+    })();
+
     // ============================================================
-    // Снег
+    // Снег: мягкий, многослойный, акварельный
     // ============================================================
     (() => {
       const canvas = document.getElementById("snow");
@@ -656,19 +960,92 @@
         return;
       }
 
+      const SETTINGS = {
+        density: 1.2,
+        speed: 1.1,
+        wind: 22,
+        maxSize: 8.5
+      };
+
       let width = 0;
       let height = 0;
       let flakes = [];
+      let time = 0;
+      let last = performance.now();
 
-      function makeFlake() {
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function createSprite(size, stops) {
+        const sprite = document.createElement("canvas");
+        sprite.width = size;
+        sprite.height = size;
+
+        const spriteCtx = sprite.getContext("2d");
+        const center = size / 2;
+        const gradient = spriteCtx.createRadialGradient(
+          center, center, 0,
+          center, center, center
+        );
+
+        for (const [offset, color] of stops) {
+          gradient.addColorStop(offset, color);
+        }
+
+        spriteCtx.fillStyle = gradient;
+        spriteCtx.fillRect(0, 0, size, size);
+
+        return sprite;
+      }
+
+      const halo = createSprite(128, [
+        [0, "rgba(255, 255, 255, 0.88)"],
+        [0.32, "rgba(242, 247, 250, 0.58)"],
+        [0.68, "rgba(159, 175, 186, 0.24)"],
+        [1, "rgba(159, 175, 186, 0)"]
+      ]);
+
+      const core = createSprite(64, [
+        [0, "rgba(255, 255, 255, 0.98)"],
+        [0.6, "rgba(255, 255, 255, 0.72)"],
+        [1, "rgba(255, 255, 255, 0)"]
+      ]);
+
+      function makeFlake(initial = false) {
+        const layer = Math.random();
+
+        let radius;
+        let speed;
+        let alpha;
+        let sway;
+
+        if (layer < 0.56) {
+          radius = rand(0.8, 1.8);
+          speed = rand(22, 40);
+          alpha = rand(0.20, 0.42);
+          sway = rand(6, 16);
+        } else if (layer < 0.86) {
+          radius = rand(1.8, 3.8);
+          speed = rand(38, 68);
+          alpha = rand(0.30, 0.56);
+          sway = rand(10, 26);
+        } else {
+          radius = rand(3.8, SETTINGS.maxSize);
+          speed = rand(62, 100);
+          alpha = rand(0.32, 0.60);
+          sway = rand(16, 42);
+        }
+
         return {
           x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.3 + 0.8,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: Math.random() * 0.6 + 0.25,
-          phase: Math.random() * Math.PI * 2,
-          alpha: Math.random() * 0.42 + 0.26
+          y: initial ? Math.random() * height : rand(-100, -20),
+          radius,
+          speed,
+          alpha,
+          sway,
+          drift: rand(-10, 10),
+          phase: rand(0, Math.PI * 2)
         };
       }
 
@@ -676,37 +1053,75 @@
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
 
-        const count = Math.min(150, Math.floor((width * height) / 15000));
-        flakes = Array.from({ length: count }, makeFlake);
+        const count = Math.min(
+          240,
+          Math.floor(((width * height) / 9000) * SETTINGS.density)
+        );
+
+        flakes = Array.from({ length: count }, () => makeFlake(true));
       }
 
-      function tick(time) {
+      function tick(now) {
+        const delta = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        time += delta;
+
         ctx.clearRect(0, 0, width, height);
-        ctx.shadowColor = "rgba(88, 100, 110, 0.20)";
-        ctx.shadowBlur = 3;
+
+        const wind =
+          Math.sin(time * 0.22) * SETTINGS.wind +
+          Math.sin(time * 0.07) * SETTINGS.wind * 0.55;
 
         for (const flake of flakes) {
-          flake.x += flake.vx + Math.sin(time / 2400 + flake.phase) * 0.14;
-          flake.y += flake.vy;
+          flake.y += flake.speed * SETTINGS.speed * delta;
 
-          if (flake.y > height + 10) {
-            flake.y = -10;
-            flake.x = Math.random() * width;
+          flake.x +=
+            (Math.sin(time * 0.65 + flake.phase) * flake.sway +
+              wind +
+              flake.drift) *
+            delta;
+
+          if (flake.y > height + flake.radius * 3) {
+            const fresh = makeFlake(false);
+            fresh.x = flake.x;
+            Object.assign(flake, fresh);
           }
 
-          if (flake.x > width + 10) {
-            flake.x = -10;
+          if (flake.x > width + 90) {
+            flake.x = -90;
           }
 
-          if (flake.x < -10) {
-            flake.x = width + 10;
+          if (flake.x < -90) {
+            flake.x = width + 90;
           }
 
-          ctx.beginPath();
-          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
-          ctx.fill();
+          const haloSize = flake.radius * 3.6;
+          const coreSize = flake.radius * 1.8;
+
+          ctx.globalAlpha = flake.alpha;
+
+          ctx.drawImage(
+            halo,
+            flake.x - haloSize / 2,
+            flake.y - haloSize / 2,
+            haloSize,
+            haloSize
+          );
+
+          if (flake.radius > 1.35) {
+            ctx.globalAlpha = Math.min(1, flake.alpha * 1.25);
+
+            ctx.drawImage(
+              core,
+              flake.x - coreSize / 2,
+              flake.y - coreSize / 2,
+              coreSize,
+              coreSize
+            );
+          }
         }
+
+        ctx.globalAlpha = 1;
 
         requestAnimationFrame(tick);
       }
