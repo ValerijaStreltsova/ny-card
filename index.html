@@ -222,7 +222,9 @@
       width: auto;
       filter: drop-shadow(0 12px 20px rgba(70, 55, 40, 0.20));
       animation: float 5.5s ease-in-out infinite;
-      animation: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(0);
     }
 
     @keyframes float {
@@ -703,7 +705,7 @@
       alex: {
         name: "Любимый босс!",
         seal: "А",
-        text: `Пусть 2027 год будет мягким и счастливым.
+        text: `Пусть 2027 год будет наполнен приятными моментами!
 Пусть хватает сил на мечты, а рядом будут те, кто дорог.
 Спасибо, что были рядом в 2026 году :)`,
         fortunes: [
