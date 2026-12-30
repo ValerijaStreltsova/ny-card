@@ -201,23 +201,19 @@
       padding: 18px 0 8px;
     }
 
+    /* Шапка экрана с конвертом:
+       надпись слева, картинка справа, на одном уровне */
     .gift-head {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(20px, 4vw, 44px);
-      max-width: 620px;
-      margin: 0 auto 30px;
-      text-align: left;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
     }
 
-    .gift-head-text {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .gift-head-text .subtitle {
-      margin: 12px 0 0;
+    .gift-head .eyebrow {
+      padding-top: 10px;
+      font-size: 0.8rem;
     }
 
     .hero-avatar {
@@ -228,22 +224,24 @@
       animation: float 5.5s ease-in-out infinite;
     }
 
-    @media (max-width: 560px) {
-      .gift-head {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 10px;
-        margin-bottom: 22px;
-      }
-
-      .gift-head-text .subtitle {
-        margin-top: 6px;
-      }
-    }
-
     @keyframes float {
       0%, 100% { transform: rotate(-2deg) translateY(0); }
       50% { transform: rotate(-2deg) translateY(-8px); }
+    }
+
+    .gift-cta {
+      margin: 6px 0 26px;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .gift-head {
+        align-items: center;
+      }
+
+      .hero-avatar {
+        height: 130px;
+      }
     }
 
     .envelope {
@@ -598,13 +596,11 @@
 
     <section id="gift" hidden>
       <div class="gift-head">
-        <div class="gift-head-text">
-          <p class="eyebrow">Для вас письмо</p>
-          <h2 class="subtitle">Нажмите на конверт</h2>
-        </div>
-
+        <p class="eyebrow">Для вас письмо</p>
         <img class="hero-avatar" data-avatar alt="" onerror="this.style.display='none'">
       </div>
+
+      <h2 class="subtitle gift-cta">Нажмите на конверт</h2>
 
       <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
         <div class="env-body"></div>
