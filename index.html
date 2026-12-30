@@ -476,6 +476,24 @@
       animation: crack 0.55s ease forwards;
     }
 
+    .cookie.active {
+      transform: translateY(-8px) scale(1.07);
+      filter: drop-shadow(0 10px 22px rgba(240, 190, 90, 0.55));
+      animation: cookiePulse 1.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cookiePulse {
+      0%, 100% {
+        transform: translateY(-8px) scale(1.07);
+        filter: drop-shadow(0 10px 22px rgba(240, 190, 90, 0.55));
+      }
+      50% {
+        transform: translateY(-10px) scale(1.09);
+        filter: drop-shadow(0 14px 28px rgba(255, 215, 120, 0.75));
+      }
+    }
+
     @keyframes crack {
       0% { transform: scale(1); }
       35% { transform: scale(1.14) rotate(6deg); }
@@ -938,7 +956,8 @@
       els.slip.hidden = true;
 
       for (const btn of cookieButtons) {
-        btn.classList.remove("cracked", "dim");
+        // btn.classList.remove("cracked", "dim");
+        btn.classList.remove("cracked", "dim", "active");
       }
     }
 
@@ -1015,7 +1034,8 @@
           other.classList.remove("cracked", "dim");
         }
 
-        btn.classList.add("cracked");
+        // btn.classList.add("cracked");
+        btn.classList.add("active");
 
         for (const other of cookieButtons) {
           if (other !== btn) {
